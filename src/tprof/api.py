@@ -341,6 +341,7 @@ def _extract_code(obj: Any) -> CodeType | None:
 
     try:
         code = obj.__code__
+        assert isinstance(code, CodeType)
         return code
     except AttributeError:
         pass
@@ -349,6 +350,7 @@ def _extract_code(obj: Any) -> CodeType | None:
         call_method = obj.__call__
         try:
             code = call_method.__code__
+            assert isinstance(code, CodeType)
             return code
         except AttributeError:
             pass
